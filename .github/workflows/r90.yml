@@ -93,7 +93,7 @@ jobs:
       - name: "Script - Run"
         run: Rscript 'get_audiences.R' 90
         env:
-          WHO_TARGETS_TOKEN: ${ secrets.WHO_TARGETS_TOKEN }
+          WHO_TARGETS_TOKEN: ${{ secrets.WHO_TARGETS_TOKEN }}
       - name: "Commit"
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
