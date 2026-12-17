@@ -1,5 +1,6 @@
 name: "Render"
 on:
+  workflow_dispatch:
   schedule:
     - cron: '0 0,5,9,12,18,21 * * *'
 # on:
