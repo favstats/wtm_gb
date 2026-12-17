@@ -38,7 +38,6 @@ Imports:
 		prettydoc,
 		DT,
 		priceR,
-		reactablefmtr,
 		reactable,
 		arrow,
 		piggyback

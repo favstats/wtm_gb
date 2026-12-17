@@ -1,5 +1,6 @@
 name: "90 Timeframe"
 on:
+  workflow_dispatch:
   schedule:
     - cron: '0 2,14 * * *'
 
@@ -19,7 +20,7 @@ jobs:
       - run: |
           quarto --version
       - name: Setup - Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       - name: Apt-get update things
         run: |
           sudo apt-get update 
@@ -43,6 +44,7 @@ jobs:
           needs: |
             any::tidyverse
             any::httr
+            any::httr2
             any::remotes
             any::shiny
             any::scales
@@ -61,18 +63,38 @@ jobs:
             any::prettydoc
             any::DT
             any::priceR
-            any::reactablefmtr
             any::reactable
             any::piggyback
             any::arrow
+            any::gert
+            any::knitr
+            any::rmarkdown
+            any::shinydashboard
+            any::tidytable
+            any::fontawesome
+            any::htmltools
+            any::vroom
+            any::fs
+            any::countrycode
+            any::progress
+            any::tippy
+            any::webshot
+            any::sass
+            any::htmlwidgets
+            any::magrittr
       - run: echo "🍏 This job's status is ${{ job.status }}."
       - name: "Install Packages"
         run: |
+          # reactablefmtr was archived on CRAN (2026-03-17); install the last CRAN source tarball
+          install.packages("https://cran.r-project.org/src/contrib/Archive/reactablefmtr/reactablefmtr_2.0.0.tar.gz", repos = NULL, type = "source")
           remotes::install_github('hadley/emo')
+          remotes::install_github('favstats/metatargetr')
         shell: Rscript {0}
       - name: "Script - Run"
         run: Rscript 'get_audiences.R' 90
+        env:
+          WHO_TARGETS_TOKEN: ${ secrets.WHO_TARGETS_TOKEN }
       - name: "Commit"
-        uses: stefanzweifel/git-auto-commit-action@v4
+        uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: Script Routine Ninety

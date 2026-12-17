@@ -27,7 +27,7 @@ thepkgs <-  installed.packages() %>% as_tibble() %>% pull(Package)
 if(!("arrow" %in% thepkgs)){
   
   if (!(Sys.info()[["effective_user"]] %in% c("fabio", "favstats"))) {
-    remove.packages("arrow")
+    if ("arrow" %in% rownames(installed.packages())) remove.packages("arrow")
   }
   
   Sys.setenv(LIBARROW_MINIMAL = "false")
